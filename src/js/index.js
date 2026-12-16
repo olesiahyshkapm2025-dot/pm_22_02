@@ -5,7 +5,7 @@ if (printBtn) {
   printBtn.addEventListener('click', () => window.print());
 }
 
-// 1. Функція підстановки повного імені користувача за id
+// Функція підстановки повного імені користувача 
 function setPersonName(elementId, fullName) {
   const nameElement = document.getElementById(elementId);
   if (nameElement) {
@@ -13,7 +13,7 @@ function setPersonName(elementId, fullName) {
   }
 }
 
-// 2. Функція згортання/розгортання блоків по кліку на стрілку
+//Функція згортання/розгортання блоків по кліку на стрілку
 function initBlockToggles() {
   const arrows = document.querySelectorAll('.toggle-arrow');
 
@@ -30,7 +30,7 @@ function initBlockToggles() {
   });
 }
 
-// 3. Функція динамічного рендеру навичок з попереднім очищенням контейнера
+// Функція динамічного рендеру навичок з попереднім очищенням контейнера
 function renderSkills(containerId, items) {
   const container = document.getElementById(containerId);
   if (!container || !Array.isArray(items)) return;
@@ -50,15 +50,12 @@ function renderSkills(containerId, items) {
   });
 }
 
-// Коротке службове повідомлення у разі помилки завантаження даних
 function showServiceMessage(containerId, message) {
   const container = document.getElementById(containerId);
   if (container) {
     container.innerHTML = `<li class="load-error">${message}</li>`;
   }
 }
-
-// Асинхронне завантаження JSON через Fetch API з резервними шляхами для сервера/збірки
 async function fetchJsonData(paths) {
   for (const path of paths) {
     try {
@@ -67,7 +64,6 @@ async function fetchJsonData(paths) {
         return await response.json();
       }
     } catch (_) {
-      // Перевіряємо наступний шлях
     }
   }
   throw new Error('Не вдалося завантажити data.json');
